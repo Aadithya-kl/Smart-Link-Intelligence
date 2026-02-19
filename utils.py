@@ -141,7 +141,7 @@ def detect_suspicious(visits, now: datetime, ip_hash: str = None, rules: dict = 
     Load testing and legitimate high-frequency traffic is allowed.
     """
     if not rules:
-        rules = {'rapid_click_limit': 0.3}
+        rules = {'rapid_click_limit': 0.1}
         
     from flask import request
     
@@ -220,7 +220,7 @@ def decide_target(link, behavior: str, session_count: int) -> str:
 def evaluate_state(link_id: int, now: datetime, rules: dict = None) -> str:
     """Evaluate link state based on activity"""
     if not rules:
-        rules = {'health_kill_switch': 5}
+        rules = {'health_kill_switch': 20}
         
     from config import STATE_DECAY_DAYS, ATTENTION_DECAY_DAYS
     
@@ -240,7 +240,8 @@ def evaluate_state(link_id: int, now: datetime, rules: dict = None) -> str:
     days_since = (now - latest_time).days
     suspicious_hits = sum(1 for v in recent if v["is_suspicious"])
 
-    kill_threshold = rules.get('health_kill_switch', 5)
+    kill_threshold = rules.get('health_kill_switch', 20)
+    
     if suspicious_hits >= kill_threshold:
         return "Inactive"
     if days_since > STATE_DECAY_DAYS:

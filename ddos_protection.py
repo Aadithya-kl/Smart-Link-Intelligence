@@ -43,8 +43,8 @@ class DDoSProtection:
             'burst_threshold': 100,
             'suspicious_threshold': 10,
             'ddos_threshold': 50,
-            'rapid_click_limit': 0.3,
-            'health_kill_switch': 5,
+            'rapid_click_limit': 0.1,
+            'health_kill_switch': 20,
             'detection_window_minutes': 5,
         }
         
@@ -390,9 +390,15 @@ def recover_link(link_id):
     execute_db(
         """
         UPDATE links 
-        SET protection_level = 0, auto_disabled = 0, ddos_detected_at = NULL
+        SET protection_level = 0, auto_disabled = 0, ddos_detected_at = NULL, state = 'Active'
         WHERE id = ?
         """,
+        [link_id]
+    )
+
+    # Clear suspicious flags from recent visits to prevent immediate re-blocking
+    execute_db(
+        "UPDATE visits SET is_suspicious = 0 WHERE link_id = ?",
         [link_id]
     )
     
@@ -486,8 +492,8 @@ def create_security_profile():
     ddos = int(request.form.get("ddos_threshold", 50))
     
     # Behavioral
-    rapid = float(request.form.get("rapid_click_limit", 0.3))
-    kill = int(request.form.get("health_kill_switch", 5))
+    rapid = float(request.form.get("rapid_click_limit", 0.1))
+    kill = int(request.form.get("health_kill_switch", 20))
     window = int(request.form.get("detection_window_minutes", 5))
     
     if not profile_name:
@@ -543,8 +549,8 @@ def update_security_profile(profile_id):
     burst = int(request.form.get("burst_threshold", 100))
     suspicious = int(request.form.get("suspicious_threshold", 10))
     ddos = int(request.form.get("ddos_threshold", 50))
-    rapid = float(request.form.get("rapid_click_limit", 0.3))
-    kill = int(request.form.get("health_kill_switch", 5))
+    rapid = float(request.form.get("rapid_click_limit", 0.1))
+    kill = int(request.form.get("health_kill_switch", 20))
     window = int(request.form.get("detection_window_minutes", 5))
     
     if not profile_name:

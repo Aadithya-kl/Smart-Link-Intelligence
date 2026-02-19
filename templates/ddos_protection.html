@@ -148,7 +148,7 @@
                         </td>
                         <td>
                             <div class="btn-group btn-group-sm">
-                                {% if link.auto_disabled or link.protection_level >= 3 %}
+                                {% if link.auto_disabled or link.protection_level >= 3 or link.state == 'Inactive' %}
                                 <form method="POST" action="{{ url_for('ddos.recover_link', link_id=link.id) }}"
                                     class="d-inline">
                                     <button type="submit" class="btn btn-success btn-sm"

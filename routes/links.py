@@ -421,7 +421,14 @@ def redirect_link(code):
 
         new_state = evaluate_state(link["id"], now, ddos_rules)
         if new_state != link["state"]:
-            execute_db("UPDATE links SET state = ? WHERE id = ?", [new_state, link["id"]])
+            if new_state == "Inactive":
+                # Mark as auto-disabled so DDoS recovery works consistent with state
+                execute_db(
+                    "UPDATE links SET state = ?, auto_disabled = 1, protection_level = 5, ddos_detected_at = ? WHERE id = ?", 
+                    [new_state, now.isoformat(), link["id"]]
+                )
+            else:
+                execute_db("UPDATE links SET state = ? WHERE id = ?", [new_state, link["id"]])
     else:
         # It's a bot/preview, just ensure state doesn't change
         new_state = link["state"]
