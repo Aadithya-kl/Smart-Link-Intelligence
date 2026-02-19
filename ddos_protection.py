@@ -18,7 +18,7 @@ def ddos_required(f):
     def decorated_function(*args, **kwargs):
         if not g.get("user"):
             flash("Please log in to continue", "warning")
-            return redirect(url_for("login"))
+            return redirect(url_for("auth.login"))
             
         # Check Membership safely
         user_dict = dict(g.user)
@@ -28,7 +28,7 @@ def ddos_required(f):
         tier_data = MEMBERSHIP_TIERS.get(user_tier, MEMBERSHIP_TIERS["free"])
         if not tier_data.get("ddos_protection", False):
             flash("DDoS Protection is exclusive to Elite Pro members. Please upgrade to access this feature.", "warning")
-            return redirect(url_for("index"))
+            return redirect(url_for("main.index"))
             
         return f(*args, **kwargs)
     return decorated_function
