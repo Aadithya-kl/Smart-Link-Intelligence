@@ -3,16 +3,19 @@ Smart Link Intelligence - Link Management Routes
 Link creation, redirection, password protection, and deletion
 """
 
+import os
 import sqlite3
 import csv
 import io
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 from collections import Counter
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, g, Response, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 from decorators import login_required, login_or_admin_required
 from database import query_db, execute_db
-from config import MEMBERSHIP_TIERS, RETURNING_WINDOW_HOURS, MULTI_CLICK_THRESHOLD
+from config import MEMBERSHIP_TIERS, RETURNING_WINDOW_HOURS, MULTI_CLICK_THRESHOLD, UPLOAD_FOLDER, ALLOWED_EXTENSIONS
 from utils import (
     generate_code, utcnow, get_link_password_hash, ensure_session, 
     get_client_ip, hash_value, detect_region, detect_device, 
@@ -93,6 +96,28 @@ def create():
     if password:
         password_hash = generate_password_hash(password)
 
+    # Handle social share preview image / logo upload
+    preview_image = None
+    preview_title = data.get("preview_title", "").strip() or None
+    preview_description = data.get("preview_description", "").strip() or None
+    
+    if "preview_image" in request.files:
+        file = request.files["preview_image"]
+        if file and file.filename:
+            filename = file.filename
+            if '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS:
+                ext = filename.rsplit('.', 1)[1].lower()
+                clean_code = secure_filename(code) if code else "preview"
+                unique_filename = f"preview_{clean_code}_{int(datetime.now().timestamp())}.{ext}"
+                os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+                file_path = os.path.join(UPLOAD_FOLDER, unique_filename)
+                file.save(file_path)
+                preview_image = unique_filename
+    
+    # Fallback to preview_image_url if no file was uploaded
+    if not preview_image and data.get("preview_image_url"):
+        preview_image = data.get("preview_image_url").strip()
+
     now = utcnow()
     try:
         execute_db(
@@ -100,8 +125,9 @@ def create():
             INSERT INTO links
                 (code, primary_url, returning_url, cta_url,
                  behavior_rule, created_at, state, user_id, 
-                 behavior_rule_id, security_profile_id, password_hash, expires_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 behavior_rule_id, security_profile_id, password_hash, expires_at,
+                 preview_image, preview_title, preview_description)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [
                 code,
@@ -116,6 +142,9 @@ def create():
                 security_profile_id,
                 password_hash,
                 expires_at,
+                preview_image,
+                preview_title,
+                preview_description,
             ],
         )
     except sqlite3.IntegrityError as e:
@@ -436,6 +465,50 @@ def redirect_link(code):
     if new_state == "Inactive":
         flash("Link became inactive due to decay or abnormal behavior", "warning")
         return redirect(url_for("main.index"))
+
+    # Return rich Open Graph preview for crawlers (WhatsApp, Telegram, Facebook, etc.) or preview mode
+    if is_bot or request.args.get('preview') == '1':
+        preview_img = link["preview_image"] if "preview_image" in link.keys() else None
+        if preview_img:
+            if preview_img.startswith("http://") or preview_img.startswith("https://"):
+                og_image = preview_img
+            else:
+                og_image = url_for("static", filename="uploads/" + preview_img, _external=True)
+        else:
+            # Fallback to destination domain favicon
+            try:
+                domain = urlparse(target_url).netloc
+            except Exception:
+                domain = "example.com"
+            og_image = f"https://www.google.com/s2/favicons?domain={domain}&sz=128"
+
+        try:
+            parsed_netloc = urlparse(target_url).netloc or "Destination Link"
+        except Exception:
+            parsed_netloc = "Destination Link"
+
+        link_title = (link["preview_title"] if "preview_title" in link.keys() and link["preview_title"] else None) or parsed_netloc
+        link_desc = (link["preview_description"] if "preview_description" in link.keys() and link["preview_description"] else None) or f"Open {parsed_netloc} via Smart Link Intelligence"
+        
+        # Determine image MIME type
+        og_image_type = "image/png"
+        if og_image.lower().endswith((".jpg", ".jpeg")):
+            og_image_type = "image/jpeg"
+        elif og_image.lower().endswith(".webp"):
+            og_image_type = "image/webp"
+        elif og_image.lower().endswith(".gif"):
+            og_image_type = "image/gif"
+
+        return render_template(
+            "og_preview.html",
+            og_title=link_title,
+            og_description=link_desc,
+            og_image=og_image,
+            og_image_type=og_image_type,
+            share_url=request.base_url,
+            target_url=target_url,
+            is_preview_mode=(request.args.get('preview') == '1')
+        )
 
     # Check if user wants to skip ads
     skip_ads = request.args.get('direct', '').lower() == 'true'

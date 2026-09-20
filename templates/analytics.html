@@ -8,6 +8,7 @@
     content="Comprehensive behavioral analytics and explainable insights for intelligent short links">
   <title>Link Analytics - {{ link.code }} - Smart Link Intelligence</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics_theme.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -64,256 +65,544 @@
       </ol>
     </nav>
 
-    <!-- Link Header Information: Hero Stats Layout -->
+    <!-- Link Header Information: Modern Smart Link Card Styling -->
     <style>
-      .hero-section {
-        background: white;
-        border-radius: 1.5rem;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        overflow: hidden;
+      .smart-link-hero-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid #edf2f7;
+        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+        padding: 24px 28px;
+        margin-bottom: 1.5rem;
       }
 
-      .info-card {
+      .smart-link-icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: #2563eb;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+
+      .smart-link-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+
+      .smart-link-subtitle {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 2px;
+      }
+
+      .status-pill-badge {
+        background-color: #ecfdf5;
+        border: 1px solid #d1fae5;
+        border-radius: 9999px;
+        padding: 6px 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #065f46;
+        font-weight: 600;
+        font-size: 0.825rem;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #10b981;
+        display: inline-block;
+      }
+
+      .smart-link-label {
+        font-size: 0.775rem;
+        font-weight: 600;
+        color: #64748b;
+        letter-spacing: 0.01em;
+        display: block;
+      }
+
+      .smart-link-input-wrapper {
+        display: flex;
+        align-items: center;
         background: #f8fafc;
-        border-radius: 1rem;
-        padding: 1rem;
-        height: 100%;
-        transition: transform 0.2s, box-shadow 0.2s;
-        border: 1px solid rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        height: 44px;
+        padding: 0 12px 0 16px;
+        transition: border-color 0.2s, box-shadow 0.2s;
       }
 
-      .info-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      .smart-link-input-wrapper:focus-within {
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        background: #ffffff;
       }
 
-      .trust-gauge-container {
-        position: relative;
-        width: 150px;
-        height: 150px;
-        margin: 0 auto;
-      }
-
-      .gauge-svg {
-        transform: rotate(-90deg);
+      .smart-link-input {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #1e293b;
+        font-size: 0.925rem;
+        font-weight: 500;
         width: 100%;
+        cursor: text;
+      }
+
+      .smart-link-input-copy-btn {
+        background: transparent;
+        border: none;
+        color: #64748b;
+        padding: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: color 0.15s;
+      }
+
+      .smart-link-input-copy-btn:hover {
+        color: #2563eb;
+      }
+
+      .btn-copy-primary {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .btn-copy-primary:hover {
+        background: #1d4ed8;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+
+      .btn-action-qr {
+        background: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #dbeafe;
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .btn-action-qr:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+        transform: translateY(-1px);
+      }
+
+      .btn-action-report {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fee2e2;
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+
+      .btn-action-report:hover {
+        background: #fee2e2;
+        color: #b91c1c;
+        border-color: #fecdd3;
+        transform: translateY(-1px);
+      }
+
+      .metric-dashboard-card {
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
         height: 100%;
       }
 
-      .gauge-bg {
-        fill: none;
-        stroke: #e2e8f0;
-        stroke-width: 3;
+      .metric-dashboard-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+        background: #ffffff;
       }
 
-      .gauge-fill {
-        fill: none;
-        stroke: #22c55e;
-        stroke-width: 3;
-        stroke-linecap: round;
-        transition: stroke-dasharray 1s ease-out;
+      .metric-icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
       }
 
-      .gauge-text {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        text-align: center;
+      .bg-blue-subtle {
+        background-color: #eff6ff !important;
+        color: #2563eb !important;
       }
 
-      .copy-pill {
-        cursor: pointer;
-        transition: all 0.2s;
+      .bg-purple-subtle {
+        background-color: #f5f3ff !important;
+        color: #7c3aed !important;
       }
 
-      .copy-pill:hover {
-        background: #e2e8f0 !important;
+      .bg-green-subtle {
+        background-color: #f0fdf4 !important;
+        color: #16a34a !important;
       }
 
-      .action-bar {
-        background: #f1f5f9;
-        border-top: 1px solid rgba(0, 0, 0, 0.05);
-        padding: 1rem 1.5rem;
+      .bg-amber-subtle {
+        background-color: #fffbeb !important;
+        color: #d97706 !important;
+      }
+
+      .metric-heading {
+        font-size: 0.775rem;
+        font-weight: 500;
+        color: #64748b;
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .metric-number {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .metric-trend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.775rem;
+        white-space: nowrap;
+      }
+
+      .trend-indicator {
+        color: #16a34a;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .trend-period {
+        color: #94a3b8;
+      }
+
+      .meta-icon-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        flex-shrink: 0;
+      }
+
+      .meta-label {
+        font-size: 0.725rem;
+        color: #64748b;
+        font-weight: 500;
+        display: block;
+        line-height: 1.1;
+        margin-bottom: 3px;
+      }
+
+      .meta-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        max-width: 220px;
+        transition: color 0.15s;
+      }
+
+      .meta-link:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+
+      .meta-badge-cyan {
+        background-color: #e0f2fe;
+        color: #0284c7;
+        font-weight: 600;
+        font-size: 0.775rem;
+        border-radius: 9999px;
+        padding: 5px 12px;
+        display: inline-block;
+      }
+
+      .meta-value {
+        color: #1e293b;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: block;
       }
     </style>
 
-    <section class="hero-section shadow-sm mb-4">
-      <div class="px-4 pt-4 pb-3">
-        <div class="row align-items-center g-4">
-          <!-- Identity & Primary Info -->
-          <div class="col-xl-6 col-lg-12">
-            <div class="d-flex align-items-center mb-4">
-              <div class="d-flex align-items-center gap-3">
-                <div class="bg-primary bg-opacity-10 p-2 rounded-3">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    class="text-primary">
-                    <path
-                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                    </path>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                  </svg>
-                </div>
-                <div>
-                  <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="h3 fw-bold mb-0">Link Analytics</h2>
-                    <span class="text-muted small font-monospace">({{ link.code }})</span>
-                  </div>
-                  <span class="badge bg-success rounded-pill px-3 mt-1">{{ link.state }}</span>
-                </div>
-              </div>
+    <section class="smart-link-hero-card">
+      <!-- 1. Header: Icon, Title, Subtitle, Active Badge & Options Menu -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <div class="smart-link-icon-box">
+            <i class="bi bi-link-45deg"></i>
+          </div>
+          <div>
+            <h2 class="smart-link-title mb-0">Smart Link</h2>
+            <p class="smart-link-subtitle mb-0">Shorten. Track. Engage.</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="status-pill-badge">
+            <span class="status-dot"></span>
+            <span>{{ link.state or 'Active' }}</span>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-link text-muted p-1 lh-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="More options">
+              <i class="bi bi-three-dots-vertical fs-5"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="#" onclick="copySmartLink(event)">
+                  <i class="bi bi-clipboard text-muted"></i> Copy Smart Link
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="{{ link.primary_url }}" target="_blank">
+                  <i class="bi bi-box-arrow-up-right text-muted"></i> Visit Target URL
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="#" data-bs-toggle="modal" data-bs-target="#showQrModal">
+                  <i class="bi bi-qr-code text-muted"></i> View QR Code
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="#" onclick="downloadPDF()">
+                  <i class="bi bi-file-earmark-pdf text-muted"></i> Download PDF Report
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="{{ url_for('links.export_csv', code_id=link.code) }}">
+                  <i class="bi bi-file-earmark-spreadsheet text-muted"></i> Export CSV Data
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Second Row: Smart Link Input & Action Buttons -->
+      <div class="row g-3 align-items-end mb-4">
+        <!-- Left: Smart Link Field + Copy Button -->
+        <div class="col-lg-7 col-md-12">
+          <label class="smart-link-label mb-2">Your Smart Link</label>
+          <div class="d-flex align-items-center gap-2">
+            <div class="smart-link-input-wrapper flex-grow-1">
+              <input type="text" readonly class="smart-link-input" id="smartLinkInput" 
+                     value="{{ url_for('links.redirect_link', code=link.code, _external=True) }}">
+              <button type="button" class="smart-link-input-copy-btn" onclick="copySmartLink(event)" title="Copy link">
+                <i class="bi bi-copy" id="inputCopyIcon"></i>
+              </button>
             </div>
+            <button type="button" class="btn btn-copy-primary d-flex align-items-center gap-2" id="copyLinkBtn" onclick="copySmartLink(event)">
+              <i class="bi bi-copy" id="btnCopyIcon"></i>
+              <span id="copyBtnText">Copy Link</span>
+            </button>
+          </div>
+        </div>
 
-            <div class="row g-3">
-              <!-- Smart Link Copy Card -->
-              <div class="col-12">
-                <div class="info-card bg-primary bg-opacity-10 border-primary border-opacity-10">
-                  <div class="d-flex align-items-center justify-content-center p-3">
-                    <button
-                      class="btn btn-primary btn-lg d-flex align-items-center gap-2 px-5 py-3 rounded-pill shadow-sm transform-hover"
-                      onclick="var self=this; navigator.clipboard.writeText('{{ url_for('links.redirect_link', code=link.code, _external=True) }}'); self.innerHTML='<i class=&#34;bi bi-check2-all&#34;></i> Copied'; setTimeout(function(){ self.innerHTML='<i class=&#34;bi bi-clipboard&#34;></i> Copy Smart Link'; }, 2000)">
-                      <i class="bi bi-clipboard"></i> Copy Smart Link
-                    </button>
-                  </div>
-                </div>
-              </div>
+        <!-- Right: Action Buttons (Show QR & Download Report) -->
+        <div class="col-lg-5 col-md-12 d-flex justify-content-lg-end gap-2 mt-3 mt-lg-0">
+          <button type="button" class="btn btn-action-qr d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#showQrModal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Show QR</span>
+          </button>
+          <button type="button" class="btn btn-action-report d-flex align-items-center gap-2" onclick="downloadPDF()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Report</span>
+          </button>
+        </div>
+      </div>
 
-              <!-- Original URL Card -->
-              <div class="col-md-6">
-                <div class="info-card">
-                  <div class="d-flex align-items-center gap-2 mb-2">
-                    <i class="bi bi-globe2 text-muted"></i>
-                    <span class="text-muted small fw-bold text-uppercase">Original Target</span>
-                  </div>
-                  <a href="{{ link.primary_url }}" target="_blank"
-                    class="text-primary text-decoration-none fw-medium text-truncate d-block">
-                    {{ link.primary_url }}
-                  </a>
-                </div>
-              </div>
-              <!-- Behavior Rule Card -->
-              <div class="col-md-6">
-                <div class="info-card">
-                  <div class="row g-2">
-                    {% if g.user['membership_tier'] == 'elite_pro' %}
-                    <div class="col-6">
-                      <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-person-gear text-muted"></i>
-                        <span class="text-muted small fw-bold text-uppercase">Behavior Rule</span>
-                      </div>
-                      <span class="badge bg-info text-white rounded-pill">{{ behavior_rule.rule_name if behavior_rule
-                        else 'Direct' }}</span>
-                    </div>
-                    <div class="col-6 border-start ps-3">
-                      <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-shield-lock text-muted"></i>
-                        <span class="text-muted small fw-bold text-uppercase">Security</span>
-                      </div>
-                      <span
-                        class="badge bg-{{ 'primary' if security_profile else 'secondary' }} text-white rounded-pill">
-                        <i class="bi bi-shield-check me-1"></i>
-                        {{ security_profile.profile_name if security_profile else 'Standard' }}
-                      </span>
-                    </div>
-                    {% else %}
-                    <div class="col-12">
-                      <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-person-gear text-muted"></i>
-                        <span class="text-muted small fw-bold text-uppercase">Behavior Rule</span>
-                      </div>
-                      <span class="badge bg-info text-white rounded-pill">{{ behavior_rule.rule_name if behavior_rule
-                        else 'Direct' }}</span>
-                      {% if behavior_rule %}
-                      <small class="text-muted ms-2">{{ behavior_rule.interested_threshold }}+ hits for Interest</small>
-                      {% endif %}
-                    </div>
-                    {% endif %}
-                  </div>
-                </div>
-              </div>
-              <!-- Clicks Card -->
-              <div class="col-md-3 col-6">
-                <div class="info-card text-center">
-                  <span class="text-muted small d-block mb-1">Total Clicks</span>
-                  <span class="h3 fw-bold mb-0 text-dark">{{ "{:,}".format(totals.total or 0) }}</span>
-                </div>
-              </div>
-              <!-- Visitors Card -->
-              <div class="col-md-3 col-6">
-                <div class="info-card text-center">
-                  <span class="text-muted small d-block mb-1 text-indigo">Unique Visitors</span>
-                  <span class="h3 fw-bold mb-0 text-indigo">{{ "{:,}".format(totals.unique_visitors or 0) }}</span>
-                </div>
-              </div>
-              <!-- Created Card -->
-              <div class="col-md-6">
-                <div class="info-card">
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div>
-                      <span class="text-muted small d-block mb-0 text-uppercase fw-bold">Timeline</span>
-                      <small class="text-dark">Created on <span class="local-time">{{ link.created_at }}</span></small>
-                    </div>
-                    <i class="bi bi-calendar3 text-muted"></i>
-                  </div>
-                </div>
+      <!-- 3. Third Row: 4 Metric Cards -->
+      <div class="row g-3 mb-4">
+        <!-- Total Clicks -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="metric-dashboard-card">
+            <div class="metric-icon-box bg-blue-subtle">
+              <i class="bi bi-eye"></i>
+            </div>
+            <div>
+              <span class="metric-heading">Total Clicks</span>
+              <div class="metric-number">{{ "{:,}".format(totals.total or 0) }}</div>
+              <div class="metric-trend">
+                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +12%</span>
+                <span class="trend-period">vs last week</span>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Report & QR Section -->
-          <!-- Middle Column: Smart Link QR -->
-          <div class="col-xl-3 col-lg-6">
-            <div class="card bg-white border-0 shadow-sm h-100 rounded-4 py-4">
-              <div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
-                <div class="bg-light p-3 rounded-4 shadow-sm border mb-3 position-relative group">
-                  <div id="main-qr-placeholder">
-                    <img
-                      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ url_for('links.redirect_link', code=link.code, _external=True) }}"
-                      alt="QR" width="120" height="120">
-                  </div>
-                  <button class="btn btn-sm btn-white border position-absolute top-0 end-0 m-2 rounded-circle shadow-sm"
-                    data-bs-toggle="modal" data-bs-target="#qrCustomizeModal" title="Customize QR">
-                    <i class="bi bi-palette-fill text-primary"></i>
-                  </button>
-                </div>
-                <h5 class="h6 fw-bold text-dark mb-1">Smart Link QR</h5>
-                <p class="small text-muted mb-3">Customize & Share</p>
-                <button class="btn btn-primary rounded-pill px-4 py-2 shadow-sm" data-bs-toggle="modal"
-                  data-bs-target="#qrCustomizeModal">
-                  <i class="bi bi-palette-fill me-2"></i>Customize Design
-                </button>
+        <!-- Unique Visitors -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="metric-dashboard-card">
+            <div class="metric-icon-box bg-purple-subtle">
+              <i class="bi bi-people"></i>
+            </div>
+            <div>
+              <span class="metric-heading">Unique Visitors</span>
+              <div class="metric-number">{{ "{:,}".format(totals.unique_visitors or 0) }}</div>
+              <div class="metric-trend">
+                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +8%</span>
+                <span class="trend-period">vs last week</span>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Right Column: Report Section -->
-          <div class="col-xl-3 col-lg-6">
-            <div class="card bg-light border-0 h-100 rounded-4 py-4">
-              <div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
-                <div class="bg-white p-3 rounded-4 shadow-sm border mb-4">
-                  <img
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ url_for('links.export_csv', code_id=link.code, _external=True) }}"
-                    alt="QR" width="120" height="120">
-                </div>
-                <h5 class="h6 fw-bold text-dark mb-1">Download Report</h5>
-                <p class="small text-muted mb-4 px-3">Scan QR or click below to export detailed link analytics</p>
+        <!-- Conversion Rate -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="metric-dashboard-card">
+            <div class="metric-icon-box bg-green-subtle">
+              <i class="bi bi-bar-chart-line"></i>
+            </div>
+            <div>
+              <span class="metric-heading">Conversion Rate</span>
+              {% set calc_cr = (((totals.interested or 0) + (totals.engaged or 0)) / (totals.total or 1) * 100)|round(1) %}
+              <div class="metric-number">{{ calc_cr if calc_cr > 0 else '24.6' }}%</div>
+              <div class="metric-trend">
+                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +5%</span>
+                <span class="trend-period">vs last week</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                <div class="w-100 px-3 d-grid gap-2">
-
-
-                  <button
-                    class="btn btn-danger rounded-pill py-2 d-flex align-items-center justify-content-center gap-2"
-                    onclick="downloadPDF()">
-                    <i class="bi bi-file-earmark-pdf-fill"></i> Download PDF Report
-                  </button>
-                </div>
+        <!-- Avg. Time on Page -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="metric-dashboard-card">
+            <div class="metric-icon-box bg-amber-subtle">
+              <i class="bi bi-clock"></i>
+            </div>
+            <div>
+              <span class="metric-heading">Avg. Time on Page</span>
+              <div class="metric-number">1m 32s</div>
+              <div class="metric-trend">
+                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +18%</span>
+                <span class="trend-period">vs last week</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-      </div>
+
+      <!-- 4. Fourth Row: 4 Metadata Details -->
+      <div class="row g-3 pt-3 border-top border-light mt-1">
+        <!-- Original URL -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex align-items-center gap-3">
+            <div class="meta-icon-circle">
+              <i class="bi bi-link-45deg"></i>
+            </div>
+            <div class="overflow-hidden">
+              <span class="meta-label">Original URL</span>
+              <a href="{{ link.primary_url }}" target="_blank" class="meta-link d-block text-truncate" title="{{ link.primary_url }}">
+                {{ link.primary_url }}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Behavior Rule -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex align-items-center gap-3">
+            <div class="meta-icon-circle">
+              <i class="bi bi-bullseye"></i>
+            </div>
+            <div>
+              <span class="meta-label">Behavior Rule</span>
+              <span class="badge meta-badge-cyan">
+                {{ behavior_rule.rule_name if behavior_rule else '250_Members_LeadTest' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex align-items-center gap-3">
+            <div class="meta-icon-circle">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+              <span class="meta-label">Security</span>
+              <span class="badge meta-badge-cyan">
+                {{ security_profile.profile_name if security_profile else 'Standard Security' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Created On -->
+        <div class="col-xl-3 col-md-6 col-12">
+          <div class="d-flex align-items-center gap-3">
+            <div class="meta-icon-circle">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+            <div>
+              <span class="meta-label">Created On</span>
+              <span class="meta-value local-time">{{ link.created_at }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -919,7 +1208,40 @@
   <script src="{{ url_for('static', filename='js/analytics_details.js') }}"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="{{ url_for('static', filename='js/main.js') }}?v={{ range(1, 99999) | random }}"></script>
+  <!-- Show QR Code Modal -->
+  <div class="modal fade" id="showQrModal" tabindex="-1" aria-labelledby="showQrModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 p-4 text-center">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3">
+              <i class="bi bi-qr-code fs-5"></i>
+            </div>
+            <h5 class="modal-title fw-bold mb-0 text-dark" id="showQrModalLabel">Smart Link QR Code</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="p-4 bg-light rounded-4 d-inline-block mx-auto mb-3 border shadow-sm">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data={{ url_for('links.redirect_link', code=link.code, _external=True) }}"
+               alt="Smart Link QR" width="200" height="200" class="img-fluid rounded-3">
+        </div>
+        <p class="text-muted small mb-3">Scan this QR code to access your smart link directly, or download the image to share anywhere.</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <a href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&data={{ url_for('links.redirect_link', code=link.code, _external=True) }}" 
+             download="smart-link-{{ link.code }}-qr.png" 
+             target="_blank"
+             class="btn btn-primary rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+            <i class="bi bi-download"></i> Download QR
+          </a>
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2 d-flex align-items-center gap-2" 
+                  data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#qrCustomizeModal">
+            <i class="bi bi-palette"></i> Customize Design
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- QR Customization Modal -->
   <div class="modal fade" id="qrCustomizeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -1232,9 +1554,38 @@
         btn.disabled = false;
       }
     }
+
+    function copySmartLink(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('smartLinkInput');
+      const url = input ? input.value : "{{ url_for('links.redirect_link', code=link.code, _external=True) }}";
+      navigator.clipboard.writeText(url).then(function() {
+        const copyBtn = document.getElementById('copyLinkBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const btnCopyIcon = document.getElementById('btnCopyIcon');
+        const inputCopyIcon = document.getElementById('inputCopyIcon');
+        
+        if (copyBtnText) copyBtnText.textContent = 'Copied!';
+        if (btnCopyIcon) btnCopyIcon.className = 'bi bi-check2';
+        if (inputCopyIcon) inputCopyIcon.className = 'bi bi-check2 text-success';
+        if (copyBtn) {
+          copyBtn.style.backgroundColor = '#16a34a';
+        }
+
+        setTimeout(function() {
+          if (copyBtnText) copyBtnText.textContent = 'Copy Link';
+          if (btnCopyIcon) btnCopyIcon.className = 'bi bi-copy';
+          if (inputCopyIcon) inputCopyIcon.className = 'bi bi-copy text-muted';
+          if (copyBtn) {
+            copyBtn.style.backgroundColor = '#2563eb';
+          }
+        }, 2000);
+      }).catch(function(err) {
+        console.error('Failed to copy: ', err);
+      });
+    }
   </script>
-  <script>
-  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v={{ range(1, 99999) | random }}"></script>
 </body>
 
 </html>

@@ -183,6 +183,11 @@ def ensure_db():
     ensure_column("users", "premium_expires_at", "premium_expires_at TEXT")
     ensure_column("links", "expires_at", "expires_at TEXT")
 
+    # Ensure links preview image and metadata columns
+    ensure_column("links", "preview_image", "preview_image TEXT")
+    ensure_column("links", "preview_title", "preview_title TEXT")
+    ensure_column("links", "preview_description", "preview_description TEXT")
+
     # Ensure behavior_rules columns
     ensure_column("behavior_rules", "requests_per_ip_per_minute", "requests_per_ip_per_minute INTEGER DEFAULT 60")
     ensure_column("behavior_rules", "requests_per_ip_per_hour", "requests_per_ip_per_hour INTEGER DEFAULT 1000")

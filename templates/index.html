@@ -88,7 +88,7 @@
           </div>
         </div>
         <div class="card-body">
-          <form method="POST" action="{{ url_for('links.create') }}" id="linkCreateForm">
+          <form method="POST" action="{{ url_for('links.create') }}" id="linkCreateForm" enctype="multipart/form-data">
             <!-- Basic Information -->
             <div class="row g-3 mb-4">
               <div class="col-12">
@@ -110,27 +110,6 @@
               </div>
 
               <div class="col-md-6">
-                <label class="form-label fw-semibold">
-                  <i class="bi bi-gear me-1"></i>Behavior Thresholds
-                </label>
-                <select class="form-select form-select-lg" name="behavior_rule_id" id="behaviorRuleId">
-                  <option value="">Use Default Thresholds</option>
-                  {% for rule in behavior_rules %}
-                  <option value="{{ rule.id }}" {% if rule.is_default %}selected{% endif %}>
-                    {{ rule.rule_name }}
-                    {% if rule.is_default %}(Default){% endif %}
-                    - {{ rule.interested_threshold }}+ visits, {{ rule.engaged_threshold }}+ clicks
-                  </option>
-                  {% endfor %}
-                </select>
-                <div class="form-text">
-                  <a href="{{ url_for('user.behavior_rules') }}" class="text-decoration-none">
-                    <i class="bi bi-gear"></i> Manage Rules
-                  </a>
-                </div>
-              </div>
-
-              <div class="col-md-12">
                 <label class="form-label fw-semibold">
                   <i class="bi bi-shield-lock me-1"></i>Security Profile
                   {% if user_tier != 'elite_pro' %}
@@ -158,6 +137,251 @@
                   <span class="text-muted"><i class="bi bi-info-circle"></i> Custom security profiles require <span
                       class="badge bg-primary-soft text-primary">Elite Pro</span></span>
                   {% endif %}
+                </div>
+              </div>
+
+              <!-- Social Media Branding & Link Preview Customization -->
+              <div class="col-12">
+                <div class="p-3 rounded-4 border bg-light-subtle shadow-xs">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                      <span
+                        class="badge bg-primary rounded-circle p-2 d-inline-flex align-items-center justify-content-center"
+                        style="width: 30px; height: 30px;">
+                        <i class="bi bi-image text-white"></i>
+                      </span>
+                      <div>
+                        <h6 class="mb-0 fw-bold text-dark">Social Share Branding & Link Preview Logo</h6>
+                        <small class="text-muted">Upload a custom picture or logo shown when your link is shared on
+                          WhatsApp, Telegram, etc.</small>
+                      </div>
+                    </div>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small">
+                      <i class="bi bi-whatsapp me-1"></i> WhatsApp Rich Preview
+                    </span>
+                  </div>
+
+                  <div class="row g-3">
+                    <!-- Image Upload -->
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold small mb-1">
+                        <i class="bi bi-cloud-arrow-up text-primary me-1"></i>Upload Picture / Logo (Optional)
+                      </label>
+                      <input type="file" name="preview_image" id="previewImageInput"
+                        accept="image/png,image/jpeg,image/webp,image/gif" class="form-control">
+                      <div class="form-text small">Select an image file (PNG, JPG, WEBP). It will be saved and shown
+                        when link is shared.</div>
+                    </div>
+
+                    <!-- Or Image URL -->
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold small mb-1">
+                        <i class="bi bi-link-45deg text-primary me-1"></i>Or Image URL (Optional)
+                      </label>
+                      <input type="url" name="preview_image_url" id="previewImageUrlInput" class="form-control"
+                        placeholder="https://example.com/your-logo.png">
+                      <div class="form-text small">Alternatively paste an online image or logo URL</div>
+                    </div>
+
+                    <!-- Custom Title -->
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold small mb-1">
+                        <i class="bi bi-fonts text-primary me-1"></i>Custom Preview Title (Optional)
+                      </label>
+                      <input type="text" name="preview_title" id="previewTitleInput" class="form-control"
+                        placeholder="e.g. Cursor: The AI-first Code Editor" maxlength="100">
+                      <div class="form-text small">Custom title shown in WhatsApp and social chat bubbles</div>
+                    </div>
+
+                    <!-- Custom Description -->
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold small mb-1">
+                        <i class="bi bi-card-text text-primary me-1"></i>Custom Preview Description (Optional)
+                      </label>
+                      <input type="text" name="preview_description" id="previewDescInput" class="form-control"
+                        placeholder="e.g. Built to make you extraordinarily productive..." maxlength="180">
+                      <div class="form-text small">Summary text shown beneath the title in chat previews</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- WhatsApp & Social Chat Preview Mockup -->
+              <div class="col-12" id="liveLinkPreviewContainer">
+                <div class="link-preview-box p-3 p-md-3 rounded-4 border bg-white shadow-sm">
+                  <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge bg-success-subtle text-success rounded-circle p-2 d-inline-flex align-items-center justify-content-center"
+                        style="width: 30px; height: 30px;">
+                        <i class="bi bi-whatsapp"></i>
+                      </span>
+                      <div>
+                        <strong class="text-dark" style="font-size: 0.95rem;">WhatsApp & Social Chat Preview Mockup:</strong>
+                        <small class="text-muted ms-2" style="font-size: 0.75rem;">(How friends see it when you share)</small>
+                      </div>
+                    </div>
+                    <span
+                      class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill px-3 py-1"
+                      id="linkPreviewStatus">
+                      <i class="bi bi-pencil me-1"></i> Awaiting URL
+                    </span>
+                  </div>
+
+                  <!-- WhatsApp Style Bubble -->
+                  <div class="wa-chat-bubble mx-auto mx-md-0 p-2 rounded-4 shadow-sm"
+                    style="max-width: 480px; background-color: #0b141a; border: 1px solid #1f2c34;">
+                    <div class="wa-card rounded-3 overflow-hidden"
+                      style="background-color: #111b21; border: 1px solid #222e35;">
+                      <!-- Media Preview Box -->
+                      <div id="waMediaContainer"
+                        class="d-flex align-items-center justify-content-center position-relative"
+                        style="min-height: 120px; max-height: 190px; background: #202c33; overflow: hidden;">
+                        <img id="waPreviewImg" src="https://www.google.com/s2/favicons?domain=example.com&sz=128"
+                          alt="Preview Image"
+                          style="max-height: 180px; width: 100%; object-fit: cover; transition: all 0.3s ease;">
+                        <span id="waCustomBadge"
+                          class="badge bg-primary position-absolute top-0 end-0 m-2 shadow-xs d-none"
+                          style="font-size: 0.7rem;">
+                          <i class="bi bi-check2-circle me-1"></i>Custom Logo
+                        </span>
+                      </div>
+                      <!-- Metadata Content -->
+                      <div class="p-2 px-3">
+                        <div class="fw-bold text-white text-truncate mb-1" id="waPreviewTitle"
+                          style="font-size: 0.95rem;">
+                          example.com
+                        </div>
+                        <div class="text-secondary small text-truncate-2 mb-1" id="waPreviewDesc"
+                          style="font-size: 0.8rem; color: #8696a0 !important; line-height: 1.35;">
+                          Click to open destination link via Smart Link Intelligence
+                        </div>
+                        <div class="small font-monospace" style="font-size: 0.72rem; color: #00a884;"
+                          id="waPreviewDomain">
+                          {{ request.host.split(':')[0] }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Chat bubble bottom text with copyable short link -->
+                    <div class="d-flex align-items-center justify-content-between pt-2 px-1">
+                      <span class="small font-monospace text-truncate me-2" id="previewGeneratedLink"
+                        style="color: #25d366; font-size: 0.82rem;">
+                        {{ request.host_url }}r/<span id="previewAliasPart"><span id="waAliasPart">my-custom-link</span></span>
+                      </span>
+                      <button type="button"
+                        class="btn btn-sm btn-success rounded-pill px-3 py-1 text-nowrap d-flex align-items-center gap-1 shadow-xs"
+                        style="font-size: 0.75rem;"
+                        onclick="copyPreviewLink(this)" title="Copy shortened link">
+                        <i class="bi bi-clipboard"></i> <span>Copy</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Behavior Threshold Section with Side-by-Side Live Preview -->
+              <div class="col-12">
+                <div class="behavior-threshold-box p-3 p-md-4 rounded-4 border">
+                  <div class="row g-3 align-items-center">
+                    <!-- Left Vertical Side: Dropdown & Selection Controls -->
+                    <div class="col-lg-5 col-md-12">
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <label class="form-label fw-semibold mb-0 d-flex align-items-center gap-2" for="behaviorRuleId">
+                          <i class="bi bi-sliders text-primary"></i> Behavior Thresholds
+                        </label>
+                        <a href="{{ url_for('user.behavior_rules') }}"
+                          class="text-decoration-none small text-primary fw-medium">
+                          <i class="bi bi-gear me-1"></i>Manage Rules
+                        </a>
+                      </div>
+                      <select class="form-select form-select-lg shadow-sm border-primary-subtle" name="behavior_rule_id"
+                        id="behaviorRuleId" onchange="updateBehaviorLivePreview()">
+                        <option value="" data-name="Default Thresholds" data-window="48" data-interested="2"
+                          data-engaged="3" data-default="true">
+                          Use Default Thresholds
+                        </option>
+                        {% for rule in behavior_rules %}
+                        <option value="{{ rule.id }}" {% if rule.is_default %}selected{% endif %}
+                          data-name="{{ rule.rule_name }}" data-window="{{ rule.returning_window_hours }}"
+                          data-interested="{{ rule.interested_threshold }}" data-engaged="{{ rule.engaged_threshold }}"
+                          data-default="{{ 'true' if rule.is_default else 'false' }}">
+                          {{ rule.rule_name }} {% if rule.is_default %}(Default){% endif %}
+                        </option>
+                        {% endfor %}
+                      </select>
+                      <div class="form-text mt-2 small text-muted">
+                        <i class="bi bi-info-circle me-1"></i>Thresholds categorize visitors into Curious, Interested,
+                        or Engaged based on their visits and clicks.
+                      </div>
+                    </div>
+
+                    <!-- Right Vertical Side: Live Preview Panel -->
+                    <div class="col-lg-7 col-md-12">
+                      <div class="card border-0 shadow-sm rounded-3 bg-white p-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                          <div class="d-flex align-items-center gap-2">
+                            <span class="live-pulse-dot"></span>
+                            <span class="small text-uppercase fw-bold text-muted"
+                              style="letter-spacing: 0.05em; font-size: 0.72rem;">Live Threshold Preview</span>
+                          </div>
+                          <span id="previewRuleBadge"
+                            class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+                            Default Thresholds
+                          </span>
+                        </div>
+
+                        <!-- 3 Threshold Metrics in Line -->
+                        <div class="row g-2 text-center my-1">
+                          <div class="col-4">
+                            <div class="p-2 rounded-3 bg-light border border-light-subtle h-100">
+                              <div class="text-info mb-1"><i class="bi bi-clock-history fs-5"></i></div>
+                              <span class="text-muted small d-block" style="font-size: 0.72rem;">Returning Window</span>
+                              <div class="fw-bold text-dark"><span id="previewWindowVal">48</span><small
+                                  class="text-muted">h</small></div>
+                            </div>
+                          </div>
+                          <div class="col-4">
+                            <div class="p-2 rounded-3 bg-light border border-light-subtle h-100">
+                              <div class="text-primary mb-1"><i class="bi bi-eye fs-5"></i></div>
+                              <span class="text-muted small d-block" style="font-size: 0.72rem;">Interested
+                                Visits</span>
+                              <div class="fw-bold text-dark"><span id="previewInterestedVal">2</span><small
+                                  class="text-muted">+ visits</small></div>
+                            </div>
+                          </div>
+                          <div class="col-4">
+                            <div class="p-2 rounded-3 bg-light border border-light-subtle h-100">
+                              <div class="text-danger mb-1"><i class="bi bi-fire fs-5"></i></div>
+                              <span class="text-muted small d-block" style="font-size: 0.72rem;">Engaged Clicks</span>
+                              <div class="fw-bold text-dark"><span id="previewEngagedVal">3</span><small
+                                  class="text-muted">+ clicks</small></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Live Behavior Progression Pipeline -->
+                        <div class="mt-2 pt-2 border-top">
+                          <div class="d-flex align-items-center justify-content-between text-muted flex-wrap gap-1"
+                            style="font-size: 0.75rem;">
+                            <span
+                              class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary-subtle">
+                              1. Curious (1st Visit)
+                            </span>
+                            <i class="bi bi-arrow-right text-muted"></i>
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info-subtle">
+                              2. Interested (<span id="flowInterested">2</span>+ Visits in <span
+                                id="flowWindow">48</span>h)
+                            </span>
+                            <i class="bi bi-arrow-right text-muted"></i>
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle">
+                              3. Engaged (<span id="flowEngaged">3</span>+ Clicks)
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -272,6 +496,46 @@
 </script>
 {% endif %}
 
+<style>
+  .behavior-threshold-box,
+  .link-preview-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+  }
+
+  .link-preview-box {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  }
+
+  .live-pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    animation: pulse-green 2s infinite;
+  }
+
+  @keyframes pulse-green {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+</style>
+
 <script>
   function copyToClipboard(text, element) {
     navigator.clipboard.writeText(text).then(() => {
@@ -284,6 +548,206 @@
       console.error('Failed to copy: ', err);
     });
   }
+
+  function updateBehaviorLivePreview() {
+    const select = document.getElementById('behaviorRuleId');
+    if (!select) return;
+
+    const selectedOpt = select.options[select.selectedIndex];
+    if (!selectedOpt) return;
+
+    const ruleName = selectedOpt.getAttribute('data-name') || 'Default Thresholds';
+    const windowHours = selectedOpt.getAttribute('data-window') || '48';
+    const interested = selectedOpt.getAttribute('data-interested') || '2';
+    const engaged = selectedOpt.getAttribute('data-engaged') || '3';
+
+    // Update UI elements
+    const badge = document.getElementById('previewRuleBadge');
+    const windowVal = document.getElementById('previewWindowVal');
+    const interestedVal = document.getElementById('previewInterestedVal');
+    const engagedVal = document.getElementById('previewEngagedVal');
+    const flowInterested = document.getElementById('flowInterested');
+    const flowWindow = document.getElementById('flowWindow');
+    const flowEngaged = document.getElementById('flowEngaged');
+
+    if (badge) badge.textContent = ruleName;
+    if (windowVal) windowVal.textContent = windowHours;
+    if (interestedVal) interestedVal.textContent = interested;
+    if (engagedVal) engagedVal.textContent = engaged;
+    if (flowInterested) flowInterested.textContent = interested;
+    if (flowWindow) flowWindow.textContent = windowHours;
+    if (flowEngaged) flowEngaged.textContent = engaged;
+  }
+
+  let customUploadedImage = null;
+
+  function updateLinkLivePreview() {
+    const urlInput = document.querySelector('input[name="primary_url"]');
+    const aliasInput = document.querySelector('input[name="code"]');
+    const titleInput = document.getElementById('previewTitleInput');
+    const descInput = document.getElementById('previewDescInput');
+    const imgUrlInput = document.getElementById('previewImageUrlInput');
+
+    const aliasPart = document.getElementById('previewAliasPart');
+    const statusBadge = document.getElementById('linkPreviewStatus');
+
+    const waImg = document.getElementById('waPreviewImg');
+    const waTitle = document.getElementById('waPreviewTitle');
+    const waDesc = document.getElementById('waPreviewDesc');
+    const waDomain = document.getElementById('waPreviewDomain');
+    const waAliasPart = document.getElementById('waAliasPart');
+    const waCustomBadge = document.getElementById('waCustomBadge');
+
+    const rawUrl = urlInput ? urlInput.value.trim() : '';
+    const alias = aliasInput ? aliasInput.value.trim() : '';
+    const customTitle = titleInput ? titleInput.value.trim() : '';
+    const customDesc = descInput ? descInput.value.trim() : '';
+    const directImgUrl = imgUrlInput ? imgUrlInput.value.trim() : '';
+
+    const effectiveAlias = alias || 'my-custom-link';
+    if (aliasPart) aliasPart.textContent = effectiveAlias;
+    if (waAliasPart) waAliasPart.textContent = effectiveAlias;
+
+    // Check active custom image (from file upload or image URL)
+    const activeCustomImg = customUploadedImage || directImgUrl || null;
+    if (waCustomBadge) {
+      if (activeCustomImg) {
+        waCustomBadge.classList.remove('d-none');
+      } else {
+        waCustomBadge.classList.add('d-none');
+      }
+    }
+
+    if (!rawUrl) {
+      if (statusBadge) {
+        statusBadge.className = 'badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill px-3 py-1';
+        statusBadge.innerHTML = '<i class="bi bi-pencil me-1"></i> Awaiting URL';
+      }
+      if (waTitle) waTitle.textContent = customTitle || 'example.com';
+      if (waDesc) waDesc.textContent = customDesc || 'Click to open destination link via Smart Link Intelligence';
+      if (waDomain) waDomain.textContent = window.location.hostname || 'smartlinkintelligence';
+      if (waImg) {
+        waImg.src = activeCustomImg || 'https://www.google.com/s2/favicons?domain=example.com&sz=128';
+      }
+      return;
+    }
+
+    try {
+      let parsedUrl = rawUrl;
+      if (!parsedUrl.startsWith('http://') && !parsedUrl.startsWith('https://')) {
+        parsedUrl = 'https://' + parsedUrl;
+      }
+      const urlObj = new URL(parsedUrl);
+      const domain = urlObj.hostname;
+      const defaultHighRes = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+
+      if (statusBadge) {
+        statusBadge.className = 'badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1';
+        statusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i> Ready to Shorten';
+      }
+
+      if (waTitle) waTitle.textContent = customTitle || domain;
+      if (waDesc) waDesc.textContent = customDesc || `Visit ${domain} via Smart Link Intelligence`;
+      if (waDomain) waDomain.textContent = window.location.hostname || domain;
+      if (waImg) {
+        waImg.src = activeCustomImg || defaultHighRes;
+      }
+    } catch (e) {
+      if (statusBadge) {
+        statusBadge.className = 'badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-1';
+        statusBadge.innerHTML = '<i class="bi bi-exclamation-triangle me-1"></i> Checking URL...';
+      }
+    }
+  }
+
+  function handleImageUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        customUploadedImage = evt.target.result;
+        updateLinkLivePreview();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      customUploadedImage = null;
+      updateLinkLivePreview();
+    }
+  }
+
+  function resetForm() {
+    customUploadedImage = null;
+    const form = document.getElementById('linkCreateForm');
+    if (form) form.reset();
+    setTimeout(() => {
+      updateBehaviorLivePreview();
+      updateLinkLivePreview();
+    }, 50);
+  }
+
+  function testPreviewTarget() {
+    const urlInput = document.querySelector('input[name="primary_url"]');
+    if (urlInput && urlInput.value.trim()) {
+      let u = urlInput.value.trim();
+      if (!u.startsWith('http://') && !u.startsWith('https://')) {
+        u = 'https://' + u;
+      }
+      window.open(u, '_blank');
+    } else {
+      alert('Please enter a target URL first.');
+    }
+  }
+
+  function copyPreviewLink(btn) {
+    const linkEl = document.getElementById('previewGeneratedLink');
+    if (!linkEl) return;
+    const textToCopy = linkEl.textContent.trim().replace(/\s+/g, '');
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+      btn.classList.remove('btn-success', 'btn-primary');
+      btn.classList.add('btn-dark');
+      setTimeout(() => {
+        btn.innerHTML = origHtml;
+        btn.classList.remove('btn-dark');
+        btn.classList.add('btn-success');
+      }, 2000);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateBehaviorLivePreview();
+    updateLinkLivePreview();
+
+    const urlInput = document.querySelector('input[name="primary_url"]');
+    const aliasInput = document.querySelector('input[name="code"]');
+    const titleInput = document.getElementById('previewTitleInput');
+    const descInput = document.getElementById('previewDescInput');
+    const imgUrlInput = document.getElementById('previewImageUrlInput');
+    const imgFileInput = document.getElementById('previewImageInput');
+
+    if (urlInput) {
+      urlInput.addEventListener('input', updateLinkLivePreview);
+      urlInput.addEventListener('change', updateLinkLivePreview);
+    }
+    if (aliasInput) {
+      aliasInput.addEventListener('input', updateLinkLivePreview);
+      aliasInput.addEventListener('change', updateLinkLivePreview);
+    }
+    if (titleInput) {
+      titleInput.addEventListener('input', updateLinkLivePreview);
+    }
+    if (descInput) {
+      descInput.addEventListener('input', updateLinkLivePreview);
+    }
+    if (imgUrlInput) {
+      imgUrlInput.addEventListener('input', updateLinkLivePreview);
+      imgUrlInput.addEventListener('change', updateLinkLivePreview);
+    }
+    if (imgFileInput) {
+      imgFileInput.addEventListener('change', handleImageUpload);
+    }
+  });
 </script>
 <script src="{{ url_for('static', filename='js/link_management.js') }}"></script>
 
