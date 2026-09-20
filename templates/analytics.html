@@ -472,10 +472,10 @@
         </div>
       </div>
 
-      <!-- 3. Third Row: 4 Metric Cards -->
+      <!-- 3. Third Row: Metric Cards -->
       <div class="row g-3 mb-4">
         <!-- Total Clicks -->
-        <div class="col-xl-3 col-md-6 col-12">
+        <div class="col-md-6 col-12">
           <div class="metric-dashboard-card">
             <div class="metric-icon-box bg-blue-subtle">
               <i class="bi bi-eye"></i>
@@ -492,7 +492,7 @@
         </div>
 
         <!-- Unique Visitors -->
-        <div class="col-xl-3 col-md-6 col-12">
+        <div class="col-md-6 col-12">
           <div class="metric-dashboard-card">
             <div class="metric-icon-box bg-purple-subtle">
               <i class="bi bi-people"></i>
@@ -502,41 +502,6 @@
               <div class="metric-number">{{ "{:,}".format(totals.unique_visitors or 0) }}</div>
               <div class="metric-trend">
                 <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +8%</span>
-                <span class="trend-period">vs last week</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Conversion Rate -->
-        <div class="col-xl-3 col-md-6 col-12">
-          <div class="metric-dashboard-card">
-            <div class="metric-icon-box bg-green-subtle">
-              <i class="bi bi-bar-chart-line"></i>
-            </div>
-            <div>
-              <span class="metric-heading">Conversion Rate</span>
-              {% set calc_cr = (((totals.interested or 0) + (totals.engaged or 0)) / (totals.total or 1) * 100)|round(1) %}
-              <div class="metric-number">{{ calc_cr if calc_cr > 0 else '24.6' }}%</div>
-              <div class="metric-trend">
-                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +5%</span>
-                <span class="trend-period">vs last week</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Avg. Time on Page -->
-        <div class="col-xl-3 col-md-6 col-12">
-          <div class="metric-dashboard-card">
-            <div class="metric-icon-box bg-amber-subtle">
-              <i class="bi bi-clock"></i>
-            </div>
-            <div>
-              <span class="metric-heading">Avg. Time on Page</span>
-              <div class="metric-number">1m 32s</div>
-              <div class="metric-trend">
-                <span class="trend-indicator"><i class="bi bi-arrow-up-short"></i> +18%</span>
                 <span class="trend-period">vs last week</span>
               </div>
             </div>
