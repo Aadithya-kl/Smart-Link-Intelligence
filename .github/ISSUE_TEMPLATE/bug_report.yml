@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a bug to help improve Smart Link Intelligence
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please check existing issues before opening a new one.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what is wrong.
+      placeholder: Describe the bug...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to reproduce the issue.
+      placeholder: |
+        1. Start the app (`python app.py`)
+        2. Go to '...'
+        3. Submit / click '...'
+        4. Observe the error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Outcome
+      description: What should happen instead?
+      placeholder: Describe the expected behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Relevant Files or Area (Optional)
+      description: Mention any routes, templates, or modules if you have spotted them.
+      placeholder: e.g. routes/links.py, templates/index.html
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs / Screenshots / Additional Context
+      description: Add traceback logs, Python version, OS, or screenshots if applicable.
+      placeholder: Paste tracebacks or notes here...
+    validations:
+      required: false

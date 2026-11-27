@@ -1,0 +1,48 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for Smart Link Intelligence
+title: "[Feature]: "
+labels: ["enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement to Smart Link Intelligence!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the problem or gap this enhancement addresses.
+      placeholder: Currently there is no way to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the behavior or implementation you would like to see.
+      placeholder: Add support for...
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Relevant Files or Areas
+      description: Which files, templates, or routes are likely affected?
+      placeholder: e.g. routes/main.py, templates/index.html
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Define what done looks like.
+      placeholder: |
+        - [ ] Behavior works for...
+        - [ ] Edge cases handled...
+    validations:
+      required: true

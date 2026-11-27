@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Read README & Setup Guide
+    url: https://github.com/Kuldeeep18/Smart-Link-Intelligence/blob/main/README.md
+    about: Check installation instructions and project overview first.
+  - name: Read Contributing Guide
+    url: https://github.com/Kuldeeep18/Smart-Link-Intelligence/blob/main/CONTRIBUTING.md
+    about: Review how to claim issues, follow conventions, and open PRs.

@@ -1,333 +1,168 @@
-# 🔗 Smart Link Intelligence Platform
+# 🔗 Smart Link Intelligence
 
 <div align="center">
 
 ![Smart Link Intelligence](https://img.shields.io/badge/Smart%20Link-Intelligence-blue?style=for-the-badge&logo=link&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0.3-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+![WOCS 2026](https://img.shields.io/badge/WOCS-2026-0ea5e9?style=for-the-badge)
 
-**🚀 Next-Generation Behavior-Aware Link Shortener with Advanced Analytics**
+**Behavior-aware smart link shortener with adaptive routing, visitor analytics, custom ads, and DDoS protection.**
 
-*Transform simple links into intelligent, adaptive experiences that learn from user behavior*
-
-[🎯 Features](#-features) • [🛠️ Installation](#️-installation) • [📊 Analytics](#-analytics) • [🔧 API](#-api) • [🎨 Screenshots](#-screenshots)
+[What It Does](#-what-it-does--why-it-matters) • [Tech Stack](#️-technologies-used) • [Local Setup](#️-local-installation--setup) • [Where to Start](#-where-contributors-should-start) • [Find Issues](#-where-to-find-available-issues) • [AI Policy](#-ai-policy)
 
 </div>
 
 ---
 
-## 🌟 What Makes It Special?
+## 🌟 What It Does & Why It Matters
 
-Smart Link Intelligence isn't just another URL shortener. It's an **intelligent routing system** that adapts to user behavior, provides deep analytics, and maximizes engagement through smart decision-making.
+Traditional URL shorteners always send every visitor to the same static URL and only count raw clicks. **Smart Link Intelligence** turns short links into behavior-aware routing endpoints that adapt to visitor engagement while giving creators visibility and protection against abusive traffic.
 
-### 🎨 **Professional Landing Experience**
-- **Modern Landing Page**: Beautiful, responsive landing page with professional design
-- **Gradient Aesthetics**: Purple-to-blue gradient theme with glass morphism effects
-- **Interactive Elements**: Smooth animations, hover effects, and engaging user interface
-- **Clear Value Proposition**: Immediately showcases platform capabilities and benefits
+### Core Capabilities
+- **Behavior-Based Smart Routing:** Classifies visitors (`Curious`, `Interested`, `Highly engaged`) using configurable visit windows and click thresholds, routing them to a Primary URL, Returning URL, or CTA URL.
+- **Visitor & Geographic Analytics:** Tracks device, browser, OS, ISP, referrer (including social apps like WhatsApp, Instagram, and LinkedIn), hourly/daily trends, and supports CSV and Excel exports.
+- **Link Access & Social Branding:** Supports custom short aliases, password-protected links (`/p/<code>`), membership-based link expiration, and Open Graph previews (`og_preview.html`) with custom logos, titles, and descriptions.
+- **Multi-Layer DDoS Protection:** Provides per-IP and per-link rate limiting, burst detection, configurable security profiles (Elite Pro), and automatic link protection escalation.
+- **Personalized Ads & Admin Panel:** Includes an interstitial ad display system, user dashboard, rule-based chatbot assistant, and a dedicated `/admin` portal for managing users, ads, notifications, feedback, and maintenance mode.
 
 ```mermaid
 graph TD
-    A[🌐 Landing Page] --> B{👤 User Status}
-    B -->|New User| C[📝 Sign Up]
-    B -->|Existing User| D[🔐 Sign In]
-    C --> E[📊 Dashboard]
-    D --> E
-    E --> F[🔗 Create Smart Links]
-    F --> G{🛡️ DDoS Check}
-    G -->|✅ Safe| H{🧠 Behavior Analysis}
-    G -->|⚠️ Suspicious| I[🚫 Block/Rate Limit]
-    H -->|First Visit| J[😊 Curious User]
-    H -->|Return Visit| K[🤔 Interested User]
-    H -->|Multiple Visits| L[🔥 Highly Engaged]
-    
-    J --> M[📱 Primary URL]
-    K --> N[🔄 Returning URL]
-    L --> O[🎯 CTA URL]
-    
-    M --> P[📊 Analytics Tracking]
-    N --> P
-    O --> P
-    
-    P --> Q[🛡️ Security Monitoring]
-    Q --> R[📈 Smart Insights]
-    I --> S[🔒 Protection Dashboard]
+    A[Visitor Clicks /r/code] --> B{Password or Expired?}
+    B -->|Password Protected| C[Password Prompt /p/code]
+    B -->|Active Link| D{DDoS & Rate Limit Check}
+    D -->|Blocked / Rate Limited| E[Protection Screen]
+    D -->|Allowed| F[Behavior Classification]
+    F -->|Curious| G[Primary URL]
+    F -->|Interested| H[Returning URL]
+    F -->|Highly Engaged| I[CTA URL]
+    G --> J[Analytics & Visit Logging]
+    H --> J
+    I --> J
 ```
 
 ---
 
-## ✨ Features
+## 🛠️ Technologies Used
 
-### 🎯 **Smart Routing Engine**
-- **Behavior-Based Routing**: Automatically routes users based on engagement level
-- **Progressive Journeys**: Guide users through custom conversion funnels
-- **Custom Behavior Rules**: Define your own thresholds for visitor classification
-- **Geographic Intelligence**: Region-based analytics and routing
-
-### 🧠 **Intelligent Behavior System**
-- **Flexible Thresholds**: Set custom visit and click counts for behavior classification
-- **Multiple Rule Sets**: Create different rules for different use cases
-- **Real-Time Classification**: Dynamic visitor behavior analysis
-- **Rule Management**: Easy-to-use interface for creating and managing behavior rules
-
-### 🛡️ **Advanced Security & Protection**
-- **Multi-Layer DDoS Protection**: Automatic detection and mitigation of distributed attacks
-- **Rate Limiting**: Intelligent request throttling per IP and link
-- **Burst Attack Prevention**: Real-time detection of rapid-fire requests
-- **Automatic Link Protection**: Self-healing links that disable under attack
-- **Security Dashboard**: Monitor threats and manage protection levels
-
-### 🤖 **AI-Powered Support**
-- **Smart Chatbot**: Integrated AI assistant to help users navigate the platform
-- **Automated Assistance**: Quick answers for common queries and troubleshooting
-
-### ⚡ **System Control**
-- **Comprehensive Admin Panel**: Full administrative control system to manage users, ads, and platform health.
-- **Centralized Management**: Unified interface for system-wide configuration and monitoring.
-
-### 🎨 **Professional User Experience**
-- **Stunning Landing Page**: Modern, responsive design with gradient aesthetics and glass morphism
-- **Intuitive Navigation**: Clear user journey from landing to dashboard
-- **Interactive Elements**: Smooth animations, hover effects, and engaging UI components
-- **Mobile-First Design**: Optimized for all devices and screen sizes
-- **Smart Ad System**: Unified ad platform supporting both user-created and system-wide advertisements.
-- **Custom Branding**: Personalized ad creation with image support
-- **Premium Features**: Ad-free experience and advanced analytics for Elite Pro users
-- **Link Management**: Delete, track, and manage all links from one dashboard
-- **Export Capabilities**: Excel/CSV export with shareable analytics
+- **Backend:** Python 3.9+, Flask (`3.0.3`), Jinja2 (`3.1.4`), Werkzeug (`3.0.3`)
+- **Database:** SQLite (with WAL mode via Python's built-in `sqlite3`)
+- **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js
+- **Configuration & Integrations:** `python-dotenv`, `requests`, Python `zoneinfo` (standard library, Python 3.9+), SMTP email support
 
 ---
 
-## 🛠️ Installation
+## ⚙️ Local Installation & Setup
 
-### 📋 Prerequisites
-- Python 3.8+ 🐍
-- pip package manager 📦
-- Modern web browser 🌐
+### Prerequisites
+- **Python 3.9 or higher** (required for standard-library `zoneinfo`)
+- `pip` and `git`
 
-### ⚡ Quick Start
+### Step-by-Step Setup
 
 ```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/yourusername/smart-link-intelligence.git
-cd smart-link-intelligence
+# 1. Clone the repository (or your fork)
+git clone https://github.com/Kuldeeep18/Smart-Link-Intelligence.git
+cd Smart-Link-Intelligence
 
-# 2️⃣ Create virtual environment
+# 2. Create and activate a virtual environment
 python -m venv .venv
 
-# 3️⃣ Activate virtual environment
-# Windows
+# Windows (PowerShell / CMD)
 .venv\Scripts\activate
-# macOS/Linux
+# macOS / Linux
 source .venv/bin/activate
 
-# 4️⃣ Install dependencies
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# 5️⃣ Launch the application
+# 4. Configure environment variables
+cp .env.example .env
+# Edit .env if you want custom secrets, SMTP credentials, or geolocation keys
+
+# 5. Run the application
 python app.py
 ```
 
-🎉 **That's it!** Visit `http://localhost:5000` to see the beautiful landing page and start using Smart Link Intelligence.
+Open `http://localhost:5000` in your browser.
 
-### 🔧 Configuration
+### Environment Variables
 
-Create a `.env` file for custom configuration:
+All optional configuration lives in `.env` (see [`.env.example`](.env.example)):
 
-```env
-# Flask Configuration
-FLASK_SECRET=your-super-secret-key-here
-FLASK_ENV=development
-
-# Database Configuration
-DATABASE_URL=sqlite:///smart_links.db
-
-# Analytics Configuration
-ANALYTICS_RETENTION_DAYS=90
-MAX_LINKS_PER_USER=100
-```
-
-### 🏗️ Application Structure
-
-The application follows a clean routing structure:
-
-```
-🌐 Routes & Navigation Flow:
-
-┌─ / (Root)
-│  ├─ 👤 Not Logged In → Landing Page
-│  └─ 🔐 Logged In → Redirect to Dashboard
-│
-├─ /login → Sign In Page
-├─ /signup → Sign Up Page  
-├─ /dashboard → Main Dashboard (requires auth)
-├─ /r/<code> → Smart Link Redirect
-├─ /ads/<code> → Ad Display Page
-├─ /analytics-overview → Analytics Dashboard
-├─ /behavior-rules → Custom Rules Management
-├─ /ddos-protection → Security Dashboard
-└─ /create-ad → Ad Creation Interface
-```
-
-**🎯 User Flow:**
-1. **First Visit** → Beautiful landing page with clear CTAs
-2. **Sign Up/In** → Secure authentication system  
-3. **Dashboard** → Link creation and management interface
-4. **Analytics** → Comprehensive tracking and insights
-5. **Security** → DDoS protection and threat monitoring
+| Variable | Purpose |
+|---|---|
+| `FLASK_SECRET` | Flask session signing key (falls back to a dev default if unset) |
+| `EMAIL_USER` | SMTP email address for welcome emails (emails log to console if unset) |
+| `EMAIL_PASS` | SMTP app password for welcome emails |
+| `IP2LOCATION_API_KEY` | Optional IP2Location API key for detailed IP geolocation |
 
 ---
 
-## 📊 How It Works
+## 🧭 Where Contributors Should Start
 
-### 🧠 Intelligent Behavior Classification
+If this is your first time contributing to Smart Link Intelligence:
 
-```mermaid
-sequenceDiagram
-    participant U as 👤 User
-    participant S as 🔗 Smart Link
-    participant R as 🎛️ Behavior Rules
-    participant A as 🧠 AI Engine
-    participant D as 🎯 Destination
-    
-    U->>S: Click Link
-    S->>R: Get Custom Rules
-    R->>A: Apply Thresholds
-    A->>A: Analyze Behavior
-    
-    Note over A: Session History<br/>Custom Thresholds<br/>Time Windows
-    
-    A->>A: Classify User Intent
-    
-    alt Curious (First Visit)
-        A->>D: Route to Primary URL
-    else Interested (Custom Threshold)
-        A->>D: Route to Returning URL
-    else Highly Engaged (Custom Clicks)
-        A->>D: Route to CTA URL
-    end
-    
-    D->>U: Deliver Content
-    S->>S: Update Analytics
+1. **Read [`CONTRIBUTING.md`](CONTRIBUTING.md)** for full setup steps, branch/commit conventions, and the pull request workflow.
+2. **Explore the codebase structure** below to locate the module relevant to your issue:
+
+```text
+Smart-Link-Intelligence/
+├── app.py                  # Flask app factory, blueprints registration, maintenance mode
+├── config.py               # Configuration constants, membership tiers, upload settings
+├── database.py             # SQLite connection helpers and schema initialization (ensure_db)
+├── decorators.py           # login_required and login_or_admin_required decorators
+├── admin_panel.py          # /admin blueprint, admin auth, user/ad/feedback management
+├── ddos_protection.py      # /ddos-protection blueprint, rate limiting, security profiles
+├── chatbot.py              # Intent-based support chatbot powered by intents.json
+├── utils.py                # Behavior classification, IP/UA parsing, geolocation, email
+├── routes/
+│   ├── main.py             # Landing page, /dashboard, /maintenance, /contact, /chat
+│   ├── auth.py             # /signup, /login, /logout, availability checks
+│   ├── links.py            # /create, /r/<code>, /p/<code>, /ads/<code>, /links/<code>, exports
+│   ├── user.py             # /settings, /notifications, /upgrade, /behavior-rules
+│   └── ads.py              # /create-ad, ad toggling/deletion, image uploads
+├── templates/              # Jinja2 HTML templates (user pages, admin/, emails/, partials/)
+├── static/                 # CSS, JavaScript (main.js, admin/, etc.), images, uploads
+└── requirements.txt        # Runtime Python dependencies
 ```
 
-### 🎛️ Custom Behavior Rules
-
-Configure your own thresholds for visitor classification:
-
-```
-🎯 E-commerce Rule:
-- Returning Window: 72 hours
-- Interested: 3+ visits
-- Engaged: 5+ clicks
-
-📚 Blog Rule:
-- Returning Window: 24 hours  
-- Interested: 2+ visits
-- Engaged: 3+ clicks
-```
+3. **Start with foundational beginner issues (`level 1`):** Look for issues labeled `wocs` + `level 1` (and `good first issue`) to fix quick bugs, clean up code, or improve onboarding before tackling multi-file `level 2` or `level 3` enhancements.
 
 ---
 
-## 🎨 Screenshots
+## 🎯 Where to Find Available Issues
 
-### 🌐 Landing Page Experience
-```
-┌─────────────────────────────────────────────────────────────┐
-│ 🌟 Smart Link Intelligence - Landing Page                  │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  🎨 Modern Gradient Header with Glass Morphism             │
-│  ┌─────────────────────────────────────────────────────────┐ │
-│  │ Smart Link Intelligence    [Sign In] [Sign Up]         │ │
-│  └─────────────────────────────────────────────────────────┘ │
-│                                                             │
-│  🚀 Hero Section                                           │
-│  ┌─────────────────────────────────────────────────────────┐ │
-│  │ Create, Manage & Optimize Smart Links with Ease        │ │
-│  │                                                         │ │
-│  │ A powerful, secure, and intelligent platform to        │ │
-│  │ create behavior-aware links with advanced analytics,    │ │
-│  │ DDoS protection, and AI-powered routing.               │ │
-│  │                                                         │ │
-│  │ [🚀 Sign Up]  [▶️ How It Works]                        │ │
-│  └─────────────────────────────────────────────────────────┘ │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-```
+All open tasks and bug reports are tracked in the **[GitHub Issues tab](https://github.com/Kuldeeep18/Smart-Link-Intelligence/issues)**.
+
+### Winter of Code Social (WOCS) 2026
+This project participates in **Winter of Code Social (WOCS) 2026**:
+- **Register as a contributor:** [https://woc.codesocial.tech](https://woc.codesocial.tech)
+- **Community & Help:** Join the Code Social Discord server and visit our project forum under `#find-a-project`.
+- **Issue & PR Labels:** Eligible WOCS issues and PRs use `wocs` paired with one difficulty label:
+  - [`level 1`](https://github.com/Kuldeeep18/Smart-Link-Intelligence/issues?q=is%3Aissue+is%3Aopen+label%3Awocs+label%3A%22level+1%22) — Beginner-friendly / smaller scoped changes (2 points)
+  - [`level 2`](https://github.com/Kuldeeep18/Smart-Link-Intelligence/issues?q=is%3Aissue+is%3Aopen+label%3Awocs+label%3A%22level+2%22) — Moderate multi-file changes or security/logic fixes (5 points)
+  - [`level 3`](https://github.com/Kuldeeep18/Smart-Link-Intelligence/issues?q=is%3Aissue+is%3Aopen+label%3Awocs+label%3A%22level+3%22) — Complex features, performance optimizations, or architectural improvements (11 points)
+
+> **Before starting work:** Comment on an unassigned issue to request assignment, and wait for a Project Admin or Mentor to assign it to you.
 
 ---
 
-## 🔧 API Reference
+## 🤖 AI Policy
 
-### 🔗 Link Management
+This repository **allows AI-assisted contributions with specific restrictions**:
 
-#### Create Smart Link
-```http
-POST /api/links
-Content-Type: application/json
-
-{
-  "primary_url": "https://example.com",
-  "returning_url": "https://example.com/returning",
-  "cta_url": "https://example.com/signup",
-  "behavior_rule": "progression",
-  "behavior_rule_id": 123,
-  "custom_code": "my-link"
-}
-```
+- **Allowed uses:** You may use AI tools to help draft documentation, write unit/smoke tests, scaffold small boilerplate, or learn how parts of the codebase work.
+- **Mandatory disclosure:** Any use of AI tools must be clearly disclosed in your Pull Request description.
+- **Full ownership & verification:** You must read, test locally, and understand every single line of code you submit. Maintainers may ask you to explain your implementation during review.
+- **No unreviewed AI spam:** Low-effort, copy-pasted, or unverified AI-generated PRs will be closed immediately, and repeated violations will be reported to Team Code Social under WOCS guidelines.
 
 ---
 
-## 🔒 Security & Privacy
+## 🤝 Code of Conduct & License
 
-### 🛡️ **Multi-Layer DDoS Protection**
-
-Smart Link Intelligence features enterprise-grade DDoS protection:
-
-```
-🔄 Protection Workflow:
-
-1. 📊 Request Analysis
-   ├── IP-based rate limiting
-   ├── Burst detection
-   └── Behavioral analysis
-
-2. 🎯 Threat Classification
-   ├── Level 1-2: Enhanced monitoring
-   ├── Level 3: Captcha verification
-   ├── Level 4: Temporary disable
-   └── Level 5: Manual recovery required
-
-3. 🛡️ Automatic Response
-   ├── Real-time blocking
-   ├── Link protection activation
-   └── Event logging & analytics
-```
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-**🚀 Ready to make your links smarter?**
-
-[🌐 Visit Landing Page](http://localhost:5000) • [🎯 Sign Up](http://localhost:5000/signup) • [🔐 Sign In](http://localhost:5000/login) • [📊 Dashboard](http://localhost:5000/dashboard)
-
----
-
-*Made with ❤️ by the Smart Link Intelligence Team*
-
-![GitHub Stars](https://img.shields.io/github/stars/yourusername/smart-link-intelligence?style=social)
-![GitHub Forks](https://img.shields.io/github/forks/yourusername/smart-link-intelligence?style=social)
-
-</div>
+- Please follow our [Code of Conduct](CODE_OF_CONDUCT.md) in all GitHub and Discord interactions.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for full contribution guidelines.
+- This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
