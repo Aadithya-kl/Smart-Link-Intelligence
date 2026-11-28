@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 permissions:
@@ -34,6 +34,9 @@ jobs:
 
       - name: Byte-compile all modules
         run: python -m compileall -q -x '(\.git|__pycache__|venv)' .
+
+      - name: Test automation scripts
+        run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
 
       - name: Run tests (if present)
         run: |
